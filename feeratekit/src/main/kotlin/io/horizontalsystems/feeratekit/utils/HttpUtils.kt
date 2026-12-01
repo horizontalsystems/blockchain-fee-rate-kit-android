@@ -29,11 +29,13 @@ class HttpUtils {
             data: String,
             username: String?,
             pswd: String?,
+            headers: Map<String, String> = emptyMap(),
             torEnabled: Boolean = false
         ): JsonValue {
             val client = if (torEnabled) torHttpClient else httpClient
 
             val requestBuilder = Request.Builder()
+            headers.forEach { (name, value) -> requestBuilder.header(name, value) }
             if (username != null && pswd != null) {
                 requestBuilder.addHeader("Authorization", Credentials.basic(username, pswd))
             }

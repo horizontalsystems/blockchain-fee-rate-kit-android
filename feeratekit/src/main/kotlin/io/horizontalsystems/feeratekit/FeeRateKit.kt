@@ -9,7 +9,7 @@ import java.math.BigInteger
 class FeeRateKit(providerConfig: FeeProviderConfig) {
 
     private val bitcoinFeeProvider = BitcoinFeeProvider(providerConfig.mempoolSpaceUrl, providerConfig.torEnabled)
-    private val ethProvider = EvmProvider(providerConfig.ethEvmUrl, providerConfig.torEnabled, providerConfig.ethEvmAuth)
+    private val ethProvider = EvmProvider(providerConfig.ethEvmUrl, providerConfig.torEnabled, providerConfig.ethEvmAuth, providerConfig.ethEvmHeaders)
     private val bscProvider = EvmProvider(providerConfig.bscEvmUrl, providerConfig.torEnabled)
     private val dashHybridFeeProvider = DashHybridFeeProvider(providerConfig.blockCypherUrl, providerConfig.torEnabled)
 

@@ -3,6 +3,7 @@ package io.horizontalsystems.feeratekit.model
 data class FeeProviderConfig(
     val ethEvmUrl: String,
     val ethEvmAuth: String? = null,
+    val ethEvmHeaders: Map<String, String> = emptyMap(),
     val bscEvmUrl: String,
     val mempoolSpaceUrl: String,
     val blockCypherUrl: String,

@@ -6,7 +6,12 @@ import io.horizontalsystems.feeratekit.utils.HttpUtils
 import java.math.BigInteger
 import java.util.logging.Logger
 
-class EvmProvider(private val url: String, private val torEnabled: Boolean, private val auth: String? = null) {
+class EvmProvider(
+    private val url: String,
+    private val torEnabled: Boolean,
+    private val auth: String? = null,
+    private val headers: Map<String, String> = emptyMap(),
+) {
 
     private val logger = Logger.getLogger("EvmProvider")
 
@@ -24,6 +29,7 @@ class EvmProvider(private val url: String, private val torEnabled: Boolean, priv
             data = requestData.toString(),
             username = username,
             pswd = auth,
+            headers = headers,
             torEnabled = torEnabled
         )
         val responseObject = response.asObject()
